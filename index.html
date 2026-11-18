@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Clubhouse</title>
+<meta name="description" content="Free, family-friendly browser games by Mark Ward Design. No ads, no sign-ups — just pick a game and play!">
+<meta property="og:title" content="Game Clubhouse">
+<meta property="og:description" content="Free, family-friendly browser games. Pick a game and play!">
+<meta property="og:image" content="https://markwarddesign.github.io/img/walters-adventure.jpg">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffc93c'/%3E%3Cpath d='M26 20v24l20-12z' fill='%23ff6b35'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky-top: #5ec8f2;
+    --sky-bot: #bff0ff;
+    --grass: #6cc24a;
+    --grass-dark: #4b9a34;
+    --dirt: #8a5a35;
+    --ink: #24324a;
+    --sun: #ffc93c;
+    --orange: #ff7a2f;
+    --orange-dark: #d65512;
+    --teal: #1fb3a5;
+    --teal-dark: #128276;
+    --pink: #ff6fa5;
+    --purple: #8b5cf6;
+    --card: #fffdf6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: Fredoka, "Trebuchet MS", system-ui, sans-serif; color: var(--ink);
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 520px, #e8fbff 900px, #e8fbff 100%);
+    overflow-x: hidden; min-height: 100vh;
+  }
+  a { color: inherit; }
+
+  /* ---------- sky ---------- */
+  .sky { position: absolute; inset: 0 0 auto 0; height: 560px; pointer-events: none; overflow: hidden; }
+  .sun { position: absolute; top: 34px; right: 8%; width: 110px; height: 110px; border-radius: 50%; background: var(--sun);
+         box-shadow: 0 0 0 16px rgba(255,201,60,.25), 0 0 0 34px rgba(255,201,60,.12); animation: spin 40s linear infinite; }
+  .sun::before { content: ""; position: absolute; inset: 30px 26px auto; height: 14px; border-radius: 0 0 14px 14px; border: 5px solid #b5770e; border-top: 0; top: 58px; }
+  .sun::after { content: ""; position: absolute; left: 34px; top: 38px; width: 9px; height: 12px; border-radius: 50%; background: #5a3a0a; box-shadow: 34px 0 0 #5a3a0a; }
+  .cloud { position: absolute; width: 150px; height: 50px; background: #fff; border-radius: 50px; opacity: .95; animation: drift linear infinite; }
+  .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+  .cloud::before { width: 70px; height: 70px; left: 22px; top: -36px; }
+  .cloud::after { width: 54px; height: 54px; left: 74px; top: -24px; }
+  .c1 { top: 70px; left: -180px; animation-duration: 60s; }
+  .c2 { top: 190px; left: -180px; transform: scale(.7); animation-duration: 80s; animation-delay: -30s; }
+  .c3 { top: 120px; left: -180px; transform: scale(.85); animation-duration: 70s; animation-delay: -55s; }
+  @keyframes drift { to { translate: calc(100vw + 360px) 0; } }
+  @keyframes spin { to { rotate: 360deg; } }
+
+  /* ---------- header ---------- */
+  header { position: relative; text-align: center; padding: 42px 16px 0; }
+  .logo { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 2px 0; margin: 0; font-size: clamp(46px, 9vw, 92px); font-weight: 700; line-height: 1; letter-spacing: 1px; }
+  .logo .word { display: inline-flex; margin: 0 .18em; }
+  .logo span.l { display: inline-block; color: #fff; -webkit-text-stroke: 0; text-shadow: 0 5px 0 rgba(0,0,0,.18);
+                 paint-order: stroke fill; animation: bob 2.6s ease-in-out infinite; }
+  .logo span.l:nth-child(5n+1) { color: var(--orange); }
+  .logo span.l:nth-child(5n+2) { color: var(--sun); }
+  .logo span.l:nth-child(5n+3) { color: var(--pink); }
+  .logo span.l:nth-child(5n+4) { color: var(--teal); }
+  .logo span.l:nth-child(5n)   { color: var(--purple); }
+  .logo .word:last-child span.l { color: #fff; }
+  .logo span.l { -webkit-text-stroke: 3px var(--ink); }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+  .tag { display: inline-block; margin: 18px 0 0; padding: 10px 24px; background: #fff; border: 4px solid var(--ink); border-radius: 999px;
+         font-size: clamp(17px, 2.4vw, 22px); font-weight: 600; box-shadow: 0 6px 0 var(--ink); rotate: -1.5deg; }
+
+  /* ---------- hills ---------- */
+  .hills { position: relative; margin-top: 34px; height: 120px; }
+  .hills svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; }
+
+  /* ---------- games ---------- */
+  main { background: var(--grass); padding: 8px 16px 70px; position: relative; }
+  main::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14;
+                 background-image: radial-gradient(circle at 20% 30%, #fff 0 3px, transparent 4px), radial-gradient(circle at 70% 70%, #2a6a1a 0 4px, transparent 5px);
+                 background-size: 70px 60px, 90px 80px; }
+  .section-title { position: relative; text-align: center; margin: 0 0 30px; font-size: clamp(30px, 5vw, 46px); color: #fff; -webkit-text-stroke: 2.5px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 0 rgba(0,0,0,.2); }
+  .grid { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 34px; max-width: 1240px; margin: 0 auto; }
+
+  .card { --c: var(--orange); --cd: var(--orange-dark); --tint: #fff1e6;
+          position: relative; display: flex; flex-direction: column; background: var(--card); border: 5px solid var(--ink); border-radius: 30px;
+          box-shadow: 0 10px 0 var(--ink); text-decoration: none; transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s; }
+  .card:nth-child(even) { rotate: 1deg; } .card:nth-child(odd) { rotate: -1deg; }
+  .card:hover, .card:focus-visible { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 0 var(--ink); outline: none; }
+  .card.teal { --c: var(--teal); --cd: var(--teal-dark); --tint: #e3f8f5; }
+  .shot { position: relative; margin: 14px 14px 0; border-radius: 20px; overflow: hidden; border: 4px solid var(--ink); aspect-ratio: 16 / 9; background: var(--tint); }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .card:hover .shot img { transform: scale(1.06); }
+  .badge { position: absolute; top: -18px; right: -14px; z-index: 2; padding: 8px 16px; border-radius: 999px; background: var(--sun); border: 4px solid var(--ink);
+           font-weight: 700; font-size: 16px; rotate: 8deg; box-shadow: 0 4px 0 var(--ink); }
+  .badge.new { background: var(--pink); color: #fff; }
+  .body { padding: 18px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+  .body h3 { margin: 0; font-size: 32px; line-height: 1.05; color: var(--cd); }
+  .body .sub { margin: 4px 0 10px; font-size: 18px; font-weight: 600; opacity: .75; }
+  .body p { margin: 0 0 14px; font-size: 18px; line-height: 1.45; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+  .chips li { padding: 5px 12px; border-radius: 999px; background: var(--tint); border: 2.5px solid var(--c); font-size: 15px; font-weight: 600; color: var(--cd); }
+  .play { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; padding: 12px 30px 12px 14px; border-radius: 999px;
+          background: var(--c); color: #fff; font-size: 26px; font-weight: 700; border: 4px solid var(--ink); box-shadow: 0 6px 0 var(--ink); transition: transform .15s; }
+  .play i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; }
+  .play i::before { content: ""; border-left: 17px solid var(--c); border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 5px; }
+  .card:hover .play { animation: wiggle .5s ease; }
+  .card:active .play { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+  @keyframes wiggle { 25% { transform: rotate(-5deg) scale(1.06); } 75% { transform: rotate(5deg) scale(1.06); } }
+
+  .soon { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 420px; padding: 30px;
+          border: 5px dashed rgba(36,50,74,.55); border-radius: 30px; background: rgba(255,255,255,.35); rotate: .5deg; }
+  .soon .q { display: grid; place-items: center; width: 110px; height: 110px; border-radius: 50%; background: var(--sun); border: 5px solid var(--ink); box-shadow: 0 8px 0 var(--ink);
+             font-size: 66px; font-weight: 700; animation: bob 3s ease-in-out infinite; }
+  .soon h3 { margin: 22px 0 6px; font-size: 30px; }
+  .soon p { margin: 0; font-size: 18px; max-width: 280px; line-height: 1.4; }
+
+  /* ---------- grown-ups ---------- */
+  .grownups { position: relative; max-width: 900px; margin: 70px auto 0; padding: 26px 30px; background: #fff8e4; border: 5px solid var(--ink); border-radius: 26px; box-shadow: 0 8px 0 var(--ink); rotate: -.5deg; }
+  .grownups h2 { margin: 0 0 14px; font-size: 26px; }
+  .perks { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .perks li { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; }
+  .perks b { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; border: 3px solid var(--ink); font-size: 20px; color: #fff; }
+
+  footer { background: var(--dirt); color: #fff3e0; text-align: center; padding: 34px 16px 40px; font-size: 18px; border-top: 10px solid var(--grass-dark); }
+  footer a { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .rocks { display: flex; justify-content: center; gap: 22px; margin-bottom: 14px; }
+  .rocks span { width: 26px; height: 16px; border-radius: 50%; background: #6d4426; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  @media (max-width: 560px) {
+    .sun { width: 74px; height: 74px; top: 18px; right: 6%; }
+    .sun::before, .sun::after { display: none; }
+    .hills { height: 60px; margin-top: 22px; }
+    .card, .soon, .grownups { rotate: 0deg !important; }
+    .body h3 { font-size: 28px; }
+    .play { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+</div>
+
+<header>
+  <h1 class="logo" aria-label="Game Clubhouse">
+    <span class="word" aria-hidden="true"><span class="l">G</span><span class="l">a</span><span class="l">m</span><span class="l">e</span></span>
+    <span class="word" aria-hidden="true"><span class="l">C</span><span class="l">l</span><span class="l">u</span><span class="l">b</span><span class="l">h</span><span class="l">o</span><span class="l">u</span><span class="l">s</span><span class="l">e</span></span>
+  </h1>
+  <div><p class="tag">Pick a game &amp; play — right in your browser!</p></div>
+  <div class="hills" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0 70 C 180 10 330 10 520 60 S 860 120 1040 50 S 1320 10 1440 50 V120 H0Z" fill="#8fd86a"/>
+      <path d="M0 95 C 220 50 420 60 640 92 S 1080 60 1260 80 S 1400 92 1440 88 V120 H0Z" fill="#6cc24a"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <h2 class="section-title">Our Games</h2>
+  <div class="grid">
+    <a class="card teal" href="walters-adventure/">
+      <span class="badge new">NEW!</span>
+      <div class="shot"><img src="img/walters-adventure.jpg" alt="Walter's Adventures title screen: an axolotl-looking larva swimming in a pond" width="960" height="540"></div>
+      <div class="body">
+        <h3>Walter's Adventures</h3>
+        <div class="sub">Swim, hide &amp; grow up!</div>
+        <p>Help Walter grow from a tiny axolotl-look larva into a Western Tiger Salamander. Gobble bugs and minnows, dodge herons and bass, and collect 36 real animal facts.</p>
+        <ul class="chips"><li>Swimming action</li><li>Learn about axolotls</li><li>Bonus mini-games</li></ul>
+        <span class="play"><i></i>Play!</span>
+      </div>
+    </a>
+
+    <a class="card" href="babysquatch/">
+      <span class="badge">Forest fun!</span>
+      <div class="shot"><img src="img/babysquatch.jpg" alt="Baby Squatch title screen: three little squatches and three girls in a pine forest" width="960" height="540"></div>
+      <div class="body">
+        <h3>Baby Squatch</h3>
+        <div class="sub">The Long Way Home</div>
+        <p>Run, jump and hide in the bushes as a little squatch finding the way home to Mama — or help Clara, Lena, Hannah and Grandma on their own forest adventures.</p>
+        <ul class="chips"><li>Platform jumping</li><li>Pick your hero</li><li>Forest adventures</li></ul>
+        <span class="play"><i></i>Play!</span>
+      </div>
+    </a>
+
+    <div class="soon">
+      <div class="q" aria-hidden="true">?</div>
+      <h3>More games coming!</h3>
+      <p>New adventures are being built in the clubhouse workshop. Check back soon!</p>
+    </div>
+  </div>
+
+  <section class="grownups">
+    <h2>For grown-ups</h2>
+    <ul class="perks">
+      <li><b style="background:var(--teal)">$0</b>Free to play</li>
+      <li><b style="background:var(--orange)">✕</b>No ads</li>
+      <li><b style="background:var(--pink)">☺</b>No sign-ups</li>
+      <li><b style="background:var(--purple)">▭</b>Phones, tablets &amp; computers</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="rocks" aria-hidden="true"><span></span><span></span><span></span></div>
+  Made with love by <a href="https://markwarddesign.com">Mark Ward Design</a>
+</footer>
+</body>
+</html>

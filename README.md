@@ -1,0 +1,16 @@
+# Game Clubhouse
+
+Landing page for free, family-friendly browser games by Mark Ward Design.
+
+**Visit:** https://markwarddesign.github.io/
+
+| Game | Play | Code |
+|------|------|------|
+| Walter's Adventures | https://markwarddesign.github.io/walters-adventure/ | [repo](https://github.com/markwarddesign/walters-adventure) |
+| Baby Squatch: The Long Way Home | https://markwarddesign.github.io/babysquatch/ | [repo](https://github.com/markwarddesign/babysquatch) |
+
+## Adding a game
+
+1. Publish the game's repo with GitHub Pages from `main` (it appears at `https://markwarddesign.github.io/<repo>/`).
+2. Save a 960×540 screenshot to `img/<repo>.jpg`.
+3. Copy one of the `<a class="card">` blocks in `index.html` and update the link, image, title and text.
