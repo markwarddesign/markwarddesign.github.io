@@ -89,6 +89,7 @@
   .card:nth-child(even) { rotate: 1deg; } .card:nth-child(odd) { rotate: -1deg; }
   .card:hover, .card:focus-visible { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 0 var(--ink); outline: none; }
   .card.teal { --c: var(--teal); --cd: var(--teal-dark); --tint: #e3f8f5; }
+  .card.olive { --c: #5f7d2e; --cd: #3f5419; --tint: #eef3de; }
   .shot { position: relative; margin: 14px 14px 0; border-radius: 20px; overflow: hidden; border: 4px solid var(--ink); aspect-ratio: 16 / 9; background: var(--tint); }
   .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .card:hover .shot img { transform: scale(1.06); }
@@ -162,8 +163,20 @@
 <main>
   <h2 class="section-title">Our Games</h2>
   <div class="grid">
-    <a class="card teal" href="walters-adventure/">
+    <a class="card olive" href="iron-tread/">
       <span class="badge new">NEW!</span>
+      <div class="shot"><img src="img/iron-tread.jpg" alt="Iron Tread gameplay: a green tank drives up a dirt road past sandbags and trees while red enemy tanks and soldiers attack and an explosion goes off" width="960" height="540"></div>
+      <div class="body">
+        <h3>Iron Tread</h3>
+        <div class="sub">Tank battle action!</div>
+        <p>Roll your tank up the battlefield, blast gun nests, enemy tanks and bunkers, rescue prisoners, and smash the fortress at the end. Or hold out in the Arena as the waves get tougher.</p>
+        <ul class="chips"><li>Top-down shooter</li><li>3 missions + Arena</li><li>Power-ups &amp; mega shells</li></ul>
+        <span class="play"><i></i>Play!</span>
+      </div>
+    </a>
+
+    <a class="card teal" href="walters-adventure/">
+      <span class="badge">Pond life!</span>
       <div class="shot"><img src="img/walters-adventure.jpg" alt="Walter's Adventures title screen: an axolotl-looking larva swimming in a pond" width="960" height="540"></div>
       <div class="body">
         <h3>Walter's Adventures</h3>
