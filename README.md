@@ -6,6 +6,7 @@ Landing page for free, family-friendly browser games by Mark Ward Design.
 
 | Game | Play | Code |
 |------|------|------|
+| Walter's Big Waddle | https://markwarddesign.github.io/walter-penguin/ | [repo](https://github.com/markwarddesign/walter-penguin) |
 | Iron Tread | https://markwarddesign.github.io/iron-tread/ | [repo](https://github.com/markwarddesign/iron-tread) |
 | Walter's Adventures | https://markwarddesign.github.io/walters-adventure/ | [repo](https://github.com/markwarddesign/walters-adventure) |
 | Baby Squatch: The Long Way Home | https://markwarddesign.github.io/babysquatch/ | [repo](https://github.com/markwarddesign/babysquatch) |

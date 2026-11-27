@@ -90,6 +90,7 @@
   .card:hover, .card:focus-visible { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 0 var(--ink); outline: none; }
   .card.teal { --c: var(--teal); --cd: var(--teal-dark); --tint: #e3f8f5; }
   .card.olive { --c: #5f7d2e; --cd: #3f5419; --tint: #eef3de; }
+  .card.ice { --c: #2f8fd8; --cd: #1c6aa8; --tint: #e4f2fc; }
   .shot { position: relative; margin: 14px 14px 0; border-radius: 20px; overflow: hidden; border: 4px solid var(--ink); aspect-ratio: 16 / 9; background: var(--tint); }
   .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .card:hover .shot img { transform: scale(1.06); }
@@ -163,6 +164,18 @@
 <main>
   <h2 class="section-title">Our Games</h2>
   <div class="grid">
+    <a class="card ice" href="walter-penguin/">
+      <span class="badge new">NEW!</span>
+      <div class="shot"><img src="img/walter-penguin.jpg" alt="Walter's Big Waddle gameplay: a round little penguin hops past a Home signpost on the snowy ice while blue fish float ahead under snowy mountains" width="960" height="540"></div>
+      <div class="body">
+        <h3>Walter's Big Waddle</h3>
+        <div class="sub">Waddle your way home!</div>
+        <p>Walter the penguin has lost his way home. Waddle across the ice, hop over crabs, belly-slide under danger, and grab all 34 fish on the way back to his igloo.</p>
+        <ul class="chips"><li>Platform jumping</li><li>Belly slides</li><li>Collect the fish</li></ul>
+        <span class="play"><i></i>Play!</span>
+      </div>
+    </a>
+
     <a class="card olive" href="iron-tread/">
       <span class="badge new">NEW!</span>
       <div class="shot"><img src="img/iron-tread.jpg" alt="Iron Tread gameplay: a green tank drives up a dirt road past sandbags and trees while red enemy tanks and soldiers attack and an explosion goes off" width="960" height="540"></div>
