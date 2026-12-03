@@ -6,6 +6,7 @@ Landing page for free, family-friendly browser games by Mark Ward Design.
 
 | Game | Play | Code |
 |------|------|------|
+| Callie's Heist | https://markwarddesign.github.io/callies-heist/ | [repo](https://github.com/markwarddesign/callies-heist) |
 | Walter's Big Waddle | https://markwarddesign.github.io/walter-penguin/ | [repo](https://github.com/markwarddesign/walter-penguin) |
 | Iron Tread | https://markwarddesign.github.io/iron-tread/ | [repo](https://github.com/markwarddesign/iron-tread) |
 | Walter's Adventures | https://markwarddesign.github.io/walters-adventure/ | [repo](https://github.com/markwarddesign/walters-adventure) |
