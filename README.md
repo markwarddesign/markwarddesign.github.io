@@ -6,6 +6,7 @@ Landing page for free, family-friendly browser games by Mark Ward Design.
 
 | Game | Play | Code |
 |------|------|------|
+| Harvest Valley | https://markwarddesign.github.io/harvest-valley/ | [repo](https://github.com/markwarddesign/harvest-valley) |
 | Callie's Heist | https://markwarddesign.github.io/callies-heist/ | [repo](https://github.com/markwarddesign/callies-heist) |
 | Walter's Big Waddle | https://markwarddesign.github.io/walter-penguin/ | [repo](https://github.com/markwarddesign/walter-penguin) |
 | Iron Tread | https://markwarddesign.github.io/iron-tread/ | [repo](https://github.com/markwarddesign/iron-tread) |
